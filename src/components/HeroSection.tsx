@@ -139,9 +139,24 @@ const ChatbotModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
 // --- [ 2. HeroSection Component with State ] ---
 
+import { useEffect, useRef } from "react";
 export default function HeroSection() {
   const [isChatOpen, setIsChatOpen] = useState(false);
 
+const brands = ["luminus", "brembo", "motorola", "luminus", "brembo"];
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [offset, setOffset] = useState(0);
+
+  // Auto-scroll effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!containerRef.current) return;
+      const scrollWidth = containerRef.current.scrollWidth / 2; // Loop after half
+      setOffset((prev) => (prev + 2 >= scrollWidth ? 0 : prev + 2));
+    }, 30); // speed
+
+    return () => clearInterval(interval);
+  }, []);
   // Helper component for the Fixed Chatbot Icon
   const FixedChatbotIcon = () => (
     <div
@@ -186,22 +201,32 @@ export default function HeroSection() {
         </div>
       </div>
       {/* Brand Logos */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-6 z-10">
-        {["luminus", "brembo", "motorola", "luminus", "brembo"].map(
-          (brand, i) => (
-            <div
-              key={i}
-              className="bg-[#1b0e2f] px-10 py-4 rounded-xl flex items-center justify-center shadow-md hover:shadow-purple-500/20 transition-all"
-            >
-              {/* Placeholder for actual image */}
-              <span className="text-xl font-bold capitalize text-white opacity-70">
-                <span className="text-purple-500">O</span>
-                {brand}
-              </span>
-            </div>
-          )
-        )}
+    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-full max-w-4xl z-10 px-4">
+ <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-full max-w-4xl z-10 px-4">
+ <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-full max-w-4xl z-10 overflow-hidden">
+      <div
+        ref={containerRef}
+        className="flex gap-4 sm:gap-6"
+        style={{ transform: `translateX(-${offset}px)` }}
+      >
+        {/* Duplicate brands to create infinite loop */}
+        {[...brands, ...brands].map((brand, i) => (
+          <div
+            key={i}
+            className="flex-none w-32 sm:w-36 md:w-40 px-4 py-3 bg-[#1b0e2f] rounded-xl flex items-center justify-center shadow-md hover:shadow-purple-500/20 transition-all"
+          >
+            <span className="text-sm sm:text-base md:text-lg font-bold capitalize text-white opacity-70 text-center">
+              <span className="text-purple-500">O</span>
+              {brand}
+            </span>
+          </div>
+        ))}
       </div>
+    </div>
+</div>
+
+</div>
+
 
       {/* Bottom Banner */}
       <div className="absolute bottom-0 left-10 bg-[#0f0a1f] border border-[#241a3d] px-6 py-3 rounded-xl flex items-center gap-4 text-white/80">
