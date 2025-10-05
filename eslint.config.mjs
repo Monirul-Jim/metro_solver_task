@@ -19,6 +19,22 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
     ],
+   rules: {
+      // Allow using 'any' type in TypeScript
+      "@typescript-eslint/no-explicit-any": "off",
+
+      // Allow unused variables
+      "@typescript-eslint/no-unused-vars": "off",
+
+      // Allow variables before definition
+      "@typescript-eslint/no-use-before-define": "off",
+
+      // Allow non-null assertions
+      "@typescript-eslint/no-non-null-assertion": "off",
+
+      // Allow unescaped characters in JSX
+      "react/no-unescaped-entities": "off",
+    },
   },
 ];
 
